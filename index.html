@@ -1,302 +1,2313 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Léo Poindefer - Portfolio Data Analyst</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="icon" type="image/vnd.icon" href="https://cdn-icons-png.flaticon.com/512/362/362929.png">
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léo Poindefer | Data, Finance, IA</title>
+
+  <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) pour la mini-usine 3D interactive -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Configuration Tailwind personnalisée -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              light: '#f6f7f4',
+              alt: '#f6f7f4',
+              card: '#ffffff',
+              sage: '#e4ede2',
+              lime: '#b7f562',
+              limeHover: '#a6ea4b',
+              forest: '#132119',
+              forestElevated: '#1b2e23',
+              forestBorder: '#284133',
+            },
+            ink: {
+              primary: '#121915',
+              secondary: '#4b5750',
+              muted: '#717d76',
+              onDark: '#f5f8f6',
+              onDarkMuted: '#a2b2a8',
+            },
+            accent: {
+              forest: '#132119',
+              lime: '#b7f562',
+              sage: '#5f7d5d',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(19, 33, 25, 0.06)',
+            card: '0 14px 36px -14px rgba(19, 33, 25, 0.08)',
+            dark: '0 24px 60px -18px rgba(10, 18, 13, 0.45)',
+          },
+          borderRadius: {
+            card: '22px',
+            panel: '26px',
+          },
+        },
+      },
+    };
+  </script>
 
   <style>
     body {
-      background-color: #101010;
-      color: white;
+      background-color: #f6f7f4;
+      color: #121915;
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
-    .lang-switch {
-      position: fixed;
-      top: 60px;
-      right: 15px;
-      cursor: pointer;
-      z-index: 2000;
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
     }
-    .lang-switch img {
-      width: 20px;
-      height: 20px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid white;
+
+    /* Animation douce d'apparition au défilement */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .section {
-      padding: 70px 0;
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .section img {
-      max-width: 70%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0px 4px 20px rgba(200, 200, 200, 0.5);
+
+    /* Effet flèche discret pour les liens d'action */
+    .action-link svg {
+      transition: transform 0.22s ease;
     }
-    .card {
-      background-color: #333;
-      border: none;
-      border-radius: 10px;
-      color: white;
-      box-shadow: 0px 4px 10px rgba(200, 200, 200, 0.3);
+
+    .action-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Barres du graphique interactif */
+    .chart-bar {
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  transform 0.2s ease,
+                  opacity 0.2s ease;
+    }
+
+    .chart-bar:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Accordéon FAQ fluide */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.28s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Canvas Three.js de la mini-usine */
+    #factoryCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #factoryCanvas:active {
+      cursor: grabbing;
     }
   </style>
+</head>
+<body class="antialiased selection:bg-surface-lime selection:text-ink-primary">
 
-<div class="lang-switch" id="langSwitch">
-  <img src="https://flagcdn.com/w40/fr.png" alt="Changer de langue" id="langFlag">
-</div>
+  <!-- ===================================================================== -->
+  <!-- 1. EN-TÊTE (HEADER)                                                   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-surface-light/90 backdrop-blur-md border-b border-ink-primary/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Identité -->
+      <a href="#" class="font-display font-bold text-lg sm:text-xl tracking-tight text-ink-primary flex items-center gap-2.5 shrink-0">
+        <span>Léo Poindefer</span>
+        
+      </a>
 
-<script>
-  const langSwitch = document.getElementById("langSwitch");
-  const langFlag = document.getElementById("langFlag");
-  let currentLang = "fr";
+      <!-- Navigation centrale (desktop) -->
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-secondary">
+        <a href="#a-propos" class="hover:text-ink-primary transition-colors py-2">À propos</a>
+        <a href="#expertises" class="hover:text-ink-primary transition-colors py-2">Expertise</a>
+        <a href="#ia-rag" class="hover:text-ink-primary transition-colors py-2">IA &amp; RAG</a>
+        <a href="#mini-usine-3d" class="hover:text-ink-primary transition-colors py-2">Mini Usine 3D</a>
+        <a href="#projets" class="hover:text-ink-primary transition-colors py-2">Projets</a>
+        <a href="#methode" class="hover:text-ink-primary transition-colors py-2">Méthode</a>
+      </nav>
 
-  langSwitch.addEventListener("click", () => {
-    currentLang = currentLang === "fr" ? "en" : "fr";
+      <!-- Bouton d'action sombre + bouton menu mobile -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#contact"
+          class="action-link inline-flex items-center gap-2.5 bg-surface-forest hover:bg-surface-forestElevated text-ink-onDark text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-sm"
+        >
+          <span>Parler de votre projet</span>
+          <svg class="w-4 h-4 text-surface-lime shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 15L15 5M15 5H7M15 5V13" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
 
-    // Changer le drapeau
-    langFlag.src = currentLang === "fr"
-      ? "https://flagcdn.com/w40/fr.png"
-      : "https://flagcdn.com/w40/gb.png";
-
-    // Traduire tout le contenu
-    document.querySelectorAll("[data-fr]").forEach(el => {
-      el.textContent = el.getAttribute(`data-${currentLang}`);
-    });
-  });
-</script>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-  <a class="navbar-brand" href="graph.html">Léo Poindefer</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNav">
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item"><a class="nav-link" href="https://www.linkedin.com/in/l%C3%A9o-poindefer/">LinkedIn</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://github.com/leopoindefer">GitHub</a></li>
-      <li class="nav-item"><a class="nav-link" href="mailto:poindeferleo@hotmail.fr">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<div class="hero">
-  <img src="images/pp.jpg" alt="Profil" class="rounded-circle" style="width: 150px;">
-  <h1 data-fr="Data Analyst Financier" data-en="Financial Data Analyst">Data Analyst Financier</h1>
-  <p data-fr="Bonjour, je suis Léo Poindefer 👋" data-en="Hello, I am Léo Poindefer 👋">Bonjour, je suis Léo Poindefer 👋</p>
-  <a href="categories.html" class="btn btn-outline-light" data-fr="Voir mes projets" data-en="See my projects">Voir mes projets</a>
-</div>
-
-<div class="container text-center logos">
-  <div class="row">
-      <div class="scrolling-images">
-        <div class="images-container">
-          <img src="https://logodownload.org/wp-content/uploads/2020/04/excel-logo-0.png" alt="Logo Excel">
-          <img src="https://klint-consulting.com/wp-content/uploads/2023/04/Power-BI-Microsoft-logo.png" alt="Logo Power BI">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Tableau_Logo.png/1200px-Tableau_Logo.png" alt="Logo Tableau">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Microsoft_Power_Automate.svg/2048px-Microsoft_Power_Automate.svg.png" alt="Logo Power Automate">
-          <img src="https://upload.wikimedia.org/wikipedia/fr/b/b6/Microsoft-Azure.png" alt="Logo Azure">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1869px-Python-logo-notext.svg.png" alt="Logo Python">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/R_logo.svg/991px-R_logo.svg.png" alt="Logo R">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png" alt="Logo SQL">
-          <img src="https://datasense.be/wp-content/uploads/snowflake-cloud-data-warehouse-data-vault-e1639652727931.png" alt="Logo Snowflake">
-          <img src="https://cdn.iconscout.com/icon/free/png-256/free-mongodb-logo-icon-download-in-svg-png-gif-file-formats--wordmark-programming-langugae-freebies-pack-logos-icons-1175140.png" alt="Logo MongoDB">
-        </div>
-      </div>
-  </div>
-</div>
-
-<div class="container services py-5">
-  <h2 class="text-center mb-4" data-fr="Travaillons vos données pour optimiser la prise de décision." data-en="Let's work with data to optimize decision-making.">Travaillons vos données pour optimiser la prise de décision.</h2>
-  <div class="row">
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h5 class="card-title" data-fr="Reporting & Analyse BI" data-en="BI Reporting & Analysis">Reporting & Analyse BI</h5>
-          <p class="card-text" data-fr="Création de rapports visuels et pertinents pour faciliter la prise de décision." data-en="Creating visually compelling reports for informed decision-making.">Création de rapports visuels et pertinents pour faciliter la prise de décision.</p>
-        </div>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-ink-primary/10 bg-surface-card text-ink-primary hover:bg-surface-sage/50 transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h5 class="card-title" data-fr="Automatisation des processus" data-en="Process Automation">Automatisation des processus</h5>
-          <p class="card-text" data-fr="Automatiser les processus financiers pour plus d’efficacité et de fiabilité." data-en="Automating financial processes for greater efficiency and reliability.">Automatiser les processus financiers pour plus d’efficacité et de fiabilité.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h5 class="card-title" data-fr="Machine Learning & IA" data-en="Machine Learning & AI">Machine Learning & IA</h5>
-          <p class="card-text" data-fr="Utilisation d’algorithmes avancés pour prédire les tendances et optimiser les stratégies." data-en="Advanced algorithms to predict trends and optimize business strategies.">Utilisation d’algorithmes avancés pour prédire les tendances et optimiser les stratégies.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h5 class="card-title" data-fr="Développement Web" data-en="Web Development">Développement Web</h5>
-          <p class="card-text" data-fr="Création d'application web pour la visualisation de données complexes." data-en="Web application development for visualizing complex data.">Création d'application web pour la visualisation de données complexes.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="footer">
-  <div class="social-icons">
-    <a href="https://www.linkedin.com/in/l%C3%A9o-poindefer/">LinkedIn</a>
-    <a href="https://github.com/leopoindefer">GitHub</a>
-    <a href="mailto:poindeferleo@hotmail.fr">Contact</a>
-  </div>
-</div>
+    <!-- Menu déroulant mobile -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-ink-primary/10 bg-surface-light px-4 py-4 space-y-1.5">
+      <a href="#a-propos" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">À propos</a>
+      <a href="#expertises" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">Expertise</a>
+      <a href="#ia-rag" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">IA &amp; RAG</a>
+      <a href="#mini-usine-3d" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">Mini Usine 3D</a>
+      <a href="#projets" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">Projets</a>
+      <a href="#methode" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-card transition-colors">Méthode</a>
+    </div>
+  </header>
 
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. SECTION HERO                                                       -->
+    <!-- ===================================================================== -->
+    <section class="pt-10 pb-14 lg:pt-14 lg:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Colonne gauche : texte, CTA & encart personnel Léo Poindefer -->
+          <div class="lg:col-span-6 space-y-6 reveal-item">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-ink-primary/10 text-[11px] font-semibold tracking-wider uppercase text-ink-secondary">
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-lime"></span>
+              <span>DATA • FINANCE • IA AGENTS &amp; RAG</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.06] text-ink-primary">
+              Moins de flou.<br />
+              Plus de contrôle.
+            </h1>
+
+            <p class="font-body text-base sm:text-[17px] leading-relaxed text-ink-secondary max-w-xl">
+              J'accompagne les directions et équipes financières pour transformer vos données, vos processus en leviers de décision concrets.
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href="#contact"
+                class="action-link inline-flex items-center gap-2.5 bg-surface-forest hover:bg-surface-forestElevated text-ink-onDark text-sm font-medium px-5 py-3.5 rounded-xl transition-all shadow-sm"
+              >
+                <span>Parler de votre projet</span>
+                <svg class="w-4 h-4 text-surface-lime shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7M15 5V13" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <a
+                href="#mini-usine-3d"
+                class="action-link inline-flex items-center gap-2 bg-surface-card hover:bg-surface-sage/55 text-ink-primary border border-ink-primary/12 text-sm font-medium px-5 py-3.5 rounded-xl transition-all"
+              >
+                <span>Essayer la Mini Usine 3D</span>
+                <svg class="w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7M15 5V13" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Rappel de proximité terrain -->
+            <div class="pt-1 flex items-center gap-2 text-xs text-ink-muted">
+              <svg class="w-4 h-4 text-accent-sage shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3 14l4-4 3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13 6h4v4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Conseil direct — de l'analyse métier jusqu'au déploiement.</span>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Aperçu sombre consolidé + mini-carte portrait rapide -->
+          <div class="lg:col-span-6 reveal-item">
+            <div class="bg-surface-forest rounded-panel p-5 sm:p-6 shadow-dark border border-surface-forestBorder text-ink-onDark">
+              <!-- Barre supérieure du widget -->
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-surface-lime"></span>
+                  <span class="text-xs font-medium text-ink-onDark/90">Pilotage FLUX — Vue consolidée</span>
+                </div>
+                <a href="#a-propos" class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white/8 hover:bg-white/14 text-surface-lime border border-surface-lime/25 transition-colors">
+                  Voir mon profil →
+                </a>
+              </div>
+
+              <!-- 3 KPIs interactifs -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 mt-4">
+                <button
+                  type="button"
+                  data-kpi="marge"
+                  class="hero-kpi-btn text-left p-3 sm:p-3.5 rounded-2xl bg-surface-forestElevated/90 border border-surface-lime/45 hover:border-surface-lime transition-all cursor-pointer"
+                >
+                  <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-onDarkMuted truncate">Marge nette</div>
+                  <div class="font-display font-bold text-base sm:text-xl text-ink-onDark mt-1">124 500 €</div>
+                  <div class="text-[11px] text-surface-lime mt-0.5">+8,4 % vs N-1</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-kpi="rag"
+                  class="hero-kpi-btn text-left p-3 sm:p-3.5 rounded-2xl bg-surface-forestElevated/60 border border-white/10 hover:border-white/25 transition-all cursor-pointer"
+                >
+                  <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-onDarkMuted truncate">Agents &amp; RAG</div>
+                  <div class="font-display font-bold text-base sm:text-xl text-ink-onDark mt-1">98,2 %</div>
+                  <div class="text-[11px] text-surface-lime mt-0.5">Sources tracées</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-kpi="usine"
+                  class="hero-kpi-btn text-left p-3 sm:p-3.5 rounded-2xl bg-surface-forestElevated/60 border border-white/10 hover:border-white/25 transition-all cursor-pointer"
+                >
+                  <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-onDarkMuted truncate">Ligne 3D</div>
+                  <div class="font-display font-bold text-base sm:text-xl text-ink-onDark mt-1">120 u/h</div>
+                  <div class="text-[11px] text-surface-lime mt-0.5">94,6 % OEE</div>
+                </button>
+              </div>
+
+              <!-- Aperçu dynamique + accès rapide à Léo Poindefer -->
+              <div class="mt-4 rounded-2xl bg-[#0d1a14] border border-white/10 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <!-- Vignette portrait synchronisée avec la photo de Léo -->
+                  <img
+                    data-leo-photo
+                    src=""
+                    alt="Portrait de Léo Poindefer"
+                    class="hidden w-12 h-12 rounded-xl object-cover border border-surface-lime/50 shrink-0"
+                  />
+                  <div
+                    data-leo-fallback
+                    class="w-12 h-12 rounded-xl bg-surface-sage text-surface-forest border border-surface-lime/40 flex items-center justify-center font-display font-extrabold text-sm shrink-0"
+                  >
+                    LP
+                  </div>
+                  <div>
+                    <div id="heroSceneLabel" class="text-xs sm:text-sm font-semibold text-ink-onDark">
+                      Marge nette consolidée : 124 500 € — Données fiabilisées
+                    </div>
+                    <div class="text-[11px] text-ink-onDarkMuted mt-0.5">
+                      Data Warehouse, Finance, Agents IA &amp; 3D
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href="#mini-usine-3d"
+                  class="text-[11px] font-semibold px-3 py-2 rounded-xl bg-surface-lime text-ink-primary hover:bg-surface-limeHover transition-colors shrink-0"
+                >
+                  Tester la 3D
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BANDEAU OUTILS / STACK MIS À JOUR                                  -->
+    <!-- ===================================================================== -->
+    <section aria-label="Outils et technologies" class="border-y border-ink-primary/8 bg-surface-alt py-4">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-6 text-xs sm:text-sm">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
+            Environnements maîtrisés
+          </span>
+          <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-2 font-display font-semibold text-ink-secondary">
+            <span class="hover:text-ink-primary transition-colors">Power BI</span>
+            <span class="hover:text-ink-primary transition-colors">Excel</span>
+            <span class="hover:text-ink-primary transition-colors">Power Automate</span>
+            <span class="hover:text-ink-primary transition-colors">Python</span>
+            <span class="hover:text-ink-primary transition-colors text-ink-primary">Snowflake</span>
+            <span class="hover:text-ink-primary transition-colors text-ink-primary">SQL</span>
+            <span class="hover:text-ink-primary transition-colors text-ink-primary">Apps Script</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION PERSONNELLE : À PROPOS / LÉO POINDEFER + PHOTO            -->
+    <!-- ===================================================================== -->
+    <section id="a-propos" class="py-16 lg:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-item bg-surface-card rounded-panel p-6 sm:p-8 lg:p-10 border border-ink-primary/8 shadow-soft">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Colonne photo de Léo Poindefer + outil simple de remplacement d'URL -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="relative rounded-2xl overflow-hidden bg-surface-sage border border-ink-primary/10 aspect-[4/4.3] flex items-center justify-center">
+                <!-- Image réelle (affichée dès qu'une URL valide est renseignée) -->
+                <img
+                  id="leoMainPhoto"
+                  data-leo-photo
+                  src=""
+                  alt="Portrait de Léo Poindefer, consultant FLUX"
+                  class="hidden w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- Colonne présentation personnelle & positionnement -->
+            <div class="lg:col-span-8 space-y-5">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+                  À PROPOS DE MOI
+                </p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-ink-primary leading-tight">
+                  Un interlocuteur unique entre la data, la finance, l'IA et le terrain.
+                </h2>
+              </div>
+
+              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                J'aide les entreprises à passer de fichiers dispersés et de décisions au jugé à un pilotage clair et actionnable. Qu'il s'agisse de modéliser vos données dans <strong>Snowflake</strong> et <strong>SQL</strong>, d'automatiser vos workflows avec <strong>Python</strong>, <strong>Apps Script</strong> ou <strong>Power Automate</strong>, de déployer des <strong>agents &amp; RAG</strong> fiables sur votre documentation métier, ou de simuler une implantation en <strong>3D</strong>, je travaille main dans la main avec vos équipes.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                <div class="rounded-2xl bg-surface-light p-4 border border-ink-primary/8">
+                  <div class="font-display font-bold text-lg text-ink-primary">Data &amp; Finance</div>
+                  <p class="text-xs text-ink-secondary mt-1">
+                    Snowflake, SQL, Power BI, Excel &amp; automatisation des clôtures.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-surface-sage/75 p-4 border border-accent-sage/20">
+                  <div class="font-display font-bold text-lg text-ink-primary">Agents &amp; RAG</div>
+                  <p class="text-xs text-ink-secondary mt-1">
+                    Assistants métiers connectés à vos sources vérifiées et outils internes.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-surface-light p-4 border border-ink-primary/8">
+                  <div class="font-display font-bold text-lg text-ink-primary">Modélisation 3D</div>
+                  <p class="text-xs text-ink-secondary mt-1">
+                    Three.js et visualisations interactives pour arbitrer vite.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECTION EXPERTISES                                                -->
+    <!-- ===================================================================== -->
+    <section id="expertises" class="py-16 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 lg:mb-12 reveal-item">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+              DOMAINES D'INTERVENTION
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary leading-tight">
+              Trois piliers, augmentés par l'IA.<br />
+              Une performance globale.
+            </h2>
+          </div>
+          <p class="text-sm text-ink-secondary max-w-sm leading-relaxed">
+            Des solutions concrètes, maintenables et alignées sur vos enjeux opérationnels et financiers.
+          </p>
+        </div>
+
+        <!-- Grille 3 cartes principales -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Carte 1 : Reporting -->
+          <article class="reveal-item bg-surface-card rounded-card p-6 sm:p-7 border border-ink-primary/8 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold text-ink-muted">01</span>
+                <div class="w-10 h-10 rounded-xl bg-surface-light flex items-center justify-center text-ink-primary">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-ink-primary">Reporting</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent-sage mt-1.5">
+                Pilotage &amp; visibilité continue
+              </p>
+
+              <p class="text-sm text-ink-secondary leading-relaxed mt-3.5">
+                Tableaux de bord interactifs qui centralisent vos indicateurs clés sans ressaisies manuelles ni fichiers éclatés.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-ink-secondary border-t border-ink-primary/8 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>KPI fiables et mis à jour automatiquement</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>Requêtes SQL &amp; modèles Snowflake structurés</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>Restitution Power BI &amp; Excel</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-ink-primary/8">
+              <a href="#projets" class="action-link inline-flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                <span>Explorer les cas reporting</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Automatisation financière (fond vert sauge #e4ede2) -->
+          <article class="reveal-item bg-surface-sage rounded-card p-6 sm:p-7 border border-accent-sage/25 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold text-ink-secondary">02</span>
+                <div class="w-10 h-10 rounded-xl bg-surface-forest text-surface-lime flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 7h11l-3-3M20 17H9l3 3" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="18" cy="7" r="2" />
+                    <circle cx="6" cy="17" r="2" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-ink-primary">Automatisation financière</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-surface-forest mt-1.5">
+                Fiabilité &amp; gain de temps
+              </p>
+
+              <p class="text-sm text-ink-secondary leading-relaxed mt-3.5">
+                Sécurisation des clôtures, rapprochements et consolidations pour libérer vos équipes des tâches répétitives.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-ink-primary/90 border-t border-ink-primary/10 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-forest mt-2 shrink-0"></span>
+                  <span>Contrôles automatisés et pistes d'audit</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-forest mt-2 shrink-0"></span>
+                  <span>Consolidation multi-entités accélérée</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-forest mt-2 shrink-0"></span>
+                  <span>Python, Apps Script &amp; Power Automate</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-ink-primary/10">
+              <a href="#projets" class="action-link inline-flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                <span>Voir l'automatisation financière</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Carte 3 : Modélisation 3D -->
+          <article class="reveal-item bg-surface-card rounded-card p-6 sm:p-7 border border-ink-primary/8 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold text-ink-muted">03</span>
+                <div class="w-10 h-10 rounded-xl bg-surface-light flex items-center justify-center text-ink-primary">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l8.5 4.9v8.2L12 21l-8.5-4.9V7.9L12 3z" stroke-linejoin="round" />
+                    <path d="M12 12l8.5-4.9M12 12v9M12 12L3.5 7.1" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-ink-primary">Modélisation 3D</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent-sage mt-1.5">
+                Projection &amp; valorisation spatiale
+              </p>
+
+              <p class="text-sm text-ink-secondary leading-relaxed mt-3.5">
+                Maquettes volumétriques, rendus réalistes et scènes interactives pour arbitrer vos aménagements, implantations et scénarios.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-ink-secondary border-t border-ink-primary/8 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>Simulation d'espaces, postes et flux physiques</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>Supports visuels pour comités &amp; clients</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-primary mt-2 shrink-0"></span>
+                  <span>SketchUp, D5 Render &amp; scènes 3D web</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-ink-primary/8">
+              <a href="#mini-usine-3d" class="action-link inline-flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                <span>Essayer la Mini Usine 3D</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION DÉDIÉE IA — AGENTS & RAG + SIMULATEUR INTERACTIF          -->
+    <!-- ===================================================================== -->
+    <section id="ia-rag" class="py-16 lg:py-22 bg-surface-light">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-item bg-surface-forest rounded-panel p-6 sm:p-8 lg:p-10 border border-surface-forestBorder shadow-dark text-ink-onDark">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Colonne gauche : Présentation de l'expertise Agents & RAG -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/8 border border-surface-lime/30 text-[11px] font-semibold uppercase tracking-wider text-surface-lime">
+                <span class="w-1.5 h-1.5 rounded-full bg-surface-lime"></span>
+                <span>INTELLIGENCE ARTIFICIELLE • AGENTS &amp; RAG</span>
+              </div>
+
+              <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight text-ink-onDark">
+                Des agents IA &amp; RAG ancrés dans vos vraies données.
+              </h2>
+
+              <p class="text-sm text-ink-onDarkMuted leading-relaxed">
+                Je conçois des assistants et agents métiers capables de chercher dans vos documents internes, procédures, contrats et bases SQL/Snowflake avec traçabilité des sources, puis d'exécuter des actions cadrées (synthèse, alertes, mise à jour de feuilles ou tickets).
+              </p>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-ink-onDark/90 border-t border-white/10 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-lime mt-2 shrink-0"></span>
+                  <span><strong>RAG (Retrieval-Augmented Generation) :</strong> réponses appuyées sur vos PDF, procédures, notes et données vérifiées.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-lime mt-2 shrink-0"></span>
+                  <span><strong>Agents outillés :</strong> orchestration d'étapes avec garde-fous, SQL/Snowflake, Apps Script, Python &amp; Power Automate.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-surface-lime mt-2 shrink-0"></span>
+                  <span><strong>Contrôle &amp; conformité :</strong> citations explicites, permissions respectées et validation humaine sur les actions sensibles.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Colonne droite : Simulateur interactif de requête RAG & flux d'agent -->
+            <div class="lg:col-span-7 bg-surface-forestElevated/90 rounded-2xl p-5 sm:p-6 border border-surface-forestBorder space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div>
+                  <div class="text-xs font-semibold text-ink-onDark">Simulateur interactif — Agent &amp; RAG FLUX</div>
+                  <div class="text-[11px] text-ink-onDarkMuted">Testez un scénario métier pour voir la récupération documentaire et l'action de l'agent</div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-surface-lime/15 text-surface-lime border border-surface-lime/30">
+                  Mode démo guidée
+                </span>
+              </div>
+
+              <!-- Boutons de scénarios -->
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-rag-scenario="cloture"
+                  class="rag-scenario-btn px-3 py-2 rounded-xl text-xs font-semibold bg-surface-lime text-ink-primary transition-all cursor-pointer"
+                >
+                  1. Écart de marge &amp; procédure
+                </button>
+                <button
+                  type="button"
+                  data-rag-scenario="qualite"
+                  class="rag-scenario-btn px-3 py-2 rounded-xl text-xs font-medium bg-surface-forest text-ink-onDarkMuted hover:text-ink-onDark border border-white/10 transition-all cursor-pointer"
+                >
+                  2. Diagnostic cadence ligne
+                </button>
+                <button
+                  type="button"
+                  data-rag-scenario="reporting"
+                  class="rag-scenario-btn px-3 py-2 rounded-xl text-xs font-medium bg-surface-forest text-ink-onDarkMuted hover:text-ink-onDark border border-white/10 transition-all cursor-pointer"
+                >
+                  3. Extraction SQL &amp; synthèse
+                </button>
+              </div>
+
+              <!-- Question posée -->
+              <div class="rounded-xl bg-[#0d1a14] border border-white/10 p-3.5">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-onDarkMuted mb-1">Requête utilisateur</div>
+                <div id="ragQuestionText" class="text-xs sm:text-sm font-medium text-ink-onDark">
+                  « Pourquoi la marge brute de novembre a-t-elle varié sur l'entité Nord et quelle règle comptable s'applique ? »
+                </div>
+              </div>
+
+              <!-- Étapes Agent + Sources RAG -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-[#0d1a14] border border-white/10 p-3.5 space-y-2">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-surface-lime">Sources récupérées (RAG)</div>
+                  <ul id="ragSourcesList" class="space-y-1.5 text-xs text-ink-onDarkMuted">
+                    <li>• <span class="text-ink-onDark">Manuel_Cloture_v4.pdf</span> (art. 3.2)</li>
+                    <li>• <span class="text-ink-onDark">Snowflake.FIN_MARGES_MENSUELLES</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl bg-[#0d1a14] border border-white/10 p-3.5 space-y-2">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-surface-lime">Action de l'agent</div>
+                  <div id="ragActionText" class="text-xs text-ink-onDarkMuted leading-relaxed">
+                    Vérifie l'écart de coûts matières (+2,1 k€), cite la règle de valorisation et prépare un brouillon de note dans Apps Script.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Réponse synthétique -->
+              <div class="rounded-xl bg-surface-forest/95 border border-surface-lime/25 p-4">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-surface-lime">Synthèse générée avec traçabilité</span>
+                  <span id="ragConfidenceBadge" class="text-[11px] font-semibold text-surface-lime">Confiance : 98 %</span>
+                </div>
+                <p id="ragAnswerText" class="text-xs sm:text-sm text-ink-onDark/95 leading-relaxed">
+                  L'écart de marge brute (-1,4 pt) provient d'une hausse ponctuelle du coût unitaire d'achat sur le lot B14 en novembre. Selon le manuel de clôture (art. 3.2), la régularisation est rattachée à l'exercice courant avec justificatif joint.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SECTION INTERACTIVE « MINI USINE 3D » AVEC THREE.JS                -->
+    <!-- ===================================================================== -->
+    <section id="mini-usine-3d" class="py-16 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-item">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+              MODÉLISATION 3D INTERACTIVE • THREE.JS
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary leading-tight">
+              Mini Usine 3D : testez la ligne en direct.
+            </h2>
+          </div>
+          <p class="text-sm text-ink-secondary max-w-md leading-relaxed">
+            Faites pivoter la caméra à la souris ou au doigt, démarrez ou mettez en pause le convoyeur, modifiez la cadence, changez de vue et simulez une alerte ou une optimisation.
+          </p>
+        </div>
+
+        <div class="reveal-item bg-surface-forest rounded-panel p-5 sm:p-7 border border-surface-forestBorder shadow-dark text-ink-onDark">
+          <!-- Barre supérieure de commandes interactives -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <!-- Contrôles de ligne & simulation -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="toggleLineBtn"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-lime hover:bg-surface-limeHover text-ink-primary font-display font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+              >
+                <span id="lineBtnIcon">❚❚</span>
+                <span id="lineBtnLabel">Mettre en pause</span>
+              </button>
+
+              <button
+                type="button"
+                id="simAlertBtn"
+                class="px-3.5 py-2.5 rounded-xl bg-surface-forestElevated hover:bg-white/10 text-amber-300 border border-amber-400/35 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Déclencher alerte poste
+              </button>
+
+              <button
+                type="button"
+                id="optimizeLineBtn"
+                class="px-3.5 py-2.5 rounded-xl bg-surface-forestElevated hover:bg-white/10 text-surface-lime border border-surface-lime/35 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Optimiser le flux
+              </button>
+            </div>
+
+            <!-- Sélecteur de caméra / mode -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-[#0c1812] p-1.5 rounded-xl border border-white/10">
+              <button
+                type="button"
+                data-cam="overview"
+                class="cam-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-lime text-ink-primary transition-colors cursor-pointer"
+              >
+                Vue d'ensemble
+              </button>
+              <button
+                type="button"
+                data-cam="line"
+                class="cam-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium text-ink-onDarkMuted hover:text-ink-onDark transition-colors cursor-pointer"
+              >
+                Ligne de production
+              </button>
+              <button
+                type="button"
+                data-cam="sensors"
+                class="cam-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium text-ink-onDarkMuted hover:text-ink-onDark transition-colors cursor-pointer"
+              >
+                Zone capteurs / flux
+              </button>
+            </div>
+          </div>
+
+          <!-- Curseur de cadence + métriques temps réel -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-5">
+            <!-- Contrôle cadence -->
+            <div class="bg-surface-forestElevated/85 rounded-2xl p-3.5 border border-white/10">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="text-ink-onDarkMuted font-medium">Cadence convoyeur</span>
+                <span id="speedValueLabel" class="font-display font-bold text-surface-lime">1.0x</span>
+              </div>
+              <input
+                id="speedSlider"
+                type="range"
+                min="0.2"
+                max="2.5"
+                step="0.1"
+                value="1.0"
+                aria-label="Régler la cadence du convoyeur"
+                class="w-full accent-[#b7f562] cursor-pointer"
+              />
+              <div class="flex justify-between text-[10px] text-ink-onDarkMuted mt-1">
+                <span>0.2x lent</span>
+                <span>2.5x rapide</span>
+              </div>
+            </div>
+
+            <!-- Métrique 1 : Cadence unitaire -->
+            <div class="bg-surface-forestElevated/85 rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-ink-onDarkMuted">Production estimée</div>
+              <div id="factoryUnitsPerHour" class="font-display font-bold text-xl text-ink-onDark mt-1">120 u/h</div>
+              <div id="factoryPiècesCount" class="text-xs text-surface-lime mt-0.5">Pièces traitées : 0</div>
+            </div>
+
+            <!-- Métrique 2 : Efficacité / OEE -->
+            <div class="bg-surface-forestElevated/85 rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-ink-onDarkMuted">Efficacité (OEE)</div>
+              <div id="factoryOeeLabel" class="font-display font-bold text-xl text-surface-lime mt-1">94,6 %</div>
+              <div class="text-xs text-ink-onDarkMuted mt-0.5">Disponibilité &amp; qualité</div>
+            </div>
+
+            <!-- Métrique 3 : État des machines -->
+            <div class="bg-surface-forestElevated/85 rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-ink-onDarkMuted">État des postes</div>
+              <div id="factoryStatusLabel" class="font-display font-bold text-base sm:text-lg text-surface-lime mt-1">Nominal • 3 postes actifs</div>
+              <div id="factoryHintLabel" class="text-xs text-ink-onDarkMuted mt-0.5">Glissez pour orbiter autour de l'usine</div>
+            </div>
+          </div>
+
+          <!-- Zone Canvas Three.js -->
+          <div class="relative w-full h-[360px] sm:h-[430px] lg:h-[460px] rounded-2xl overflow-hidden bg-[#0b1510] border border-white/10">
+            <canvas id="factoryCanvas"></canvas>
+
+            <!-- Badge d'aide discret dans le coin inférieur gauche -->
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-onDarkMuted">
+              <span class="px-2.5 py-1 rounded-lg bg-surface-forest/85 backdrop-blur-xs border border-white/10">
+                Clic + glisser : rotation 360° • Molette : zoom
+              </span>
+              <span id="factoryActiveZoneBadge" class="px-2.5 py-1 rounded-lg bg-surface-forest/85 backdrop-blur-xs border border-surface-lime/30 text-surface-lime font-medium">
+                Mode : Vue d'ensemble
+              </span>
+            </div>
+
+            <!-- Repli sécurisé si WebGL ou Three.js est indisponible -->
+            <div id="webglFallback" class="hidden absolute inset-0 flex items-center justify-center p-6 text-center bg-surface-forest">
+              <div class="max-w-md space-y-2">
+                <div class="font-display font-bold text-lg text-ink-onDark">Aperçu 3D indisponible sur ce navigateur</div>
+                <p class="text-xs text-ink-onDarkMuted">
+                  Votre navigateur n'a pas pu initialiser le contexte WebGL. Les indicateurs de simulation (cadence, OEE et état des postes) restent actifs ci-dessus.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SECTION CAS / RÉALISATIONS                                        -->
+    <!-- ===================================================================== -->
+    <section id="projets" class="py-16 lg:py-24 bg-surface-alt border-y border-ink-primary/6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 lg:mb-12 reveal-item">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+              ÉTUDES DE CAS &amp; RÉALISATIONS
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary leading-tight">
+              Des idées aux outils de terrain.
+            </h2>
+          </div>
+          <p class="text-sm text-ink-secondary max-w-sm leading-relaxed">
+            Cliquez sur une période ou un mois du graphique pour inspecter la dynamique financière.
+          </p>
+        </div>
+
+        <!-- Grande carte supérieure : Graphique interactif + "Toute la finance. Une seule lecture." -->
+        <div class="reveal-item bg-surface-card rounded-panel p-5 sm:p-7 border border-ink-primary/8 shadow-soft mb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+            <div class="lg:col-span-7 bg-surface-light/90 rounded-2xl p-4 sm:p-5 border border-ink-primary/8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <div class="text-xs font-semibold text-ink-primary">Pilotage consolidé — Exercice en cours</div>
+                  <div class="text-[11px] text-ink-muted">Sélectionnez un mois pour isoler le détail</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-period="all"
+                    class="period-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-surface-forest text-ink-onDark transition-colors cursor-pointer"
+                  >
+                    12 mois
+                  </button>
+                  <button
+                    type="button"
+                    data-period="s2"
+                    class="period-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-surface-card text-ink-secondary hover:text-ink-primary border border-ink-primary/10 transition-colors cursor-pointer"
+                  >
+                    S2
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3 métriques clés -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-5">
+                <div class="bg-surface-card rounded-xl p-3 border border-ink-primary/8">
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted">CA consolidé</div>
+                  <div id="kpiCa" class="font-display font-bold text-sm sm:text-lg text-ink-primary mt-0.5">2,48 M€</div>
+                </div>
+                <div class="bg-surface-card rounded-xl p-3 border border-ink-primary/8">
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted">Marge brute</div>
+                  <div id="kpiMarge" class="font-display font-bold text-sm sm:text-lg text-ink-primary mt-0.5">21,4 %</div>
+                </div>
+                <div class="bg-surface-card rounded-xl p-3 border border-ink-primary/8">
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted">Trésorerie nette</div>
+                  <div id="kpiTreso" class="font-display font-bold text-sm sm:text-lg text-ink-primary mt-0.5">1,06 M€</div>
+                </div>
+              </div>
+
+              <!-- Graphique en barres -->
+              <div class="bg-surface-card rounded-xl p-3.5 border border-ink-primary/8">
+                <div class="flex items-center justify-between text-[11px] mb-3">
+                  <span class="font-medium text-ink-secondary">Évolution mensuelle (k€)</span>
+                  <span id="selectedMonthBadge" class="font-semibold text-surface-forest bg-surface-sage px-2 py-0.5 rounded">
+                    Tous les mois • Moy. 206 k€
+                  </span>
+                </div>
+
+                <div id="financeBarsContainer" class="h-36 sm:h-40 flex items-end justify-between gap-1.5 sm:gap-2 pt-3 border-b border-ink-primary/10"></div>
+                <div id="financeLabelsContainer" class="flex items-center justify-between gap-1.5 sm:gap-2 pt-2 text-[10px] text-ink-muted font-medium"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
+                TABLEAU DE BORD FINANCIER
+              </span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink-primary leading-snug">
+                Toute la finance.<br />
+                Une seule lecture.
+              </h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Unification des exports comptables, analytiques et opérationnels alimentés depuis Snowflake et SQL dans une vue unique, lisible par la direction comme par les responsables de centres de profit.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-surface-light text-xs font-medium text-ink-secondary border border-ink-primary/8">Power BI</span>
+                <span class="px-3 py-1 rounded-lg bg-surface-light text-xs font-medium text-ink-secondary border border-ink-primary/8">Snowflake &amp; SQL</span>
+              </div>
+
+              <div class="pt-2">
+                <a href="#contact" class="action-link inline-flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                  <span>Demander une démonstration</span>
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deux cartes inférieures -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="reveal-item bg-surface-card rounded-panel p-6 sm:p-7 border border-ink-primary/8 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="rounded-2xl bg-[#EEF2FA] border border-[#DCE3F2] p-4 sm:p-5 mb-6">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-ink-secondary mb-3.5">
+                  <span>Pipeline de clôture automatisé</span>
+                  <span class="text-accent-sage font-semibold">Zéro rupture</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-2 sm:gap-1.5">
+                  <div class="bg-white rounded-xl p-3 border border-ink-primary/8 text-center">
+                    <div class="text-[10px] font-semibold text-ink-muted">ÉTAPE 01</div>
+                    <div class="font-display font-bold text-sm text-ink-primary mt-0.5">Collecter</div>
+                  </div>
+                  <div class="flex items-center justify-center text-ink-muted font-semibold text-sm py-0.5">
+                    <span class="hidden sm:inline">→</span>
+                    <span class="sm:hidden">↓</span>
+                  </div>
+                  <div class="bg-white rounded-xl p-3 border border-ink-primary/8 text-center">
+                    <div class="text-[10px] font-semibold text-ink-muted">ÉTAPE 02</div>
+                    <div class="font-display font-bold text-sm text-ink-primary mt-0.5">Contrôler</div>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-center">
+                  <div class="w-full sm:w-2/3 bg-surface-forest text-ink-onDark rounded-xl p-3 text-center">
+                    <div class="text-[10px] font-semibold text-surface-lime">ÉTAPE 03 • LIVRABLE</div>
+                    <div class="font-display font-bold text-sm mt-0.5">Consolider</div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
+                AUTOMATISATION &amp; CONTRÔLE
+              </span>
+              <h3 class="font-display font-bold text-2xl text-ink-primary mt-1.5">
+                Une clôture mieux orchestrée.
+              </h3>
+              <p class="text-sm text-ink-secondary leading-relaxed mt-2.5">
+                Réduisez les délais de clôture mensuelle et sécurisez chaque étape grâce à des contrôles automatisés via Python, Apps Script et Power Automate.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal-item bg-surface-forest rounded-panel p-6 sm:p-7 border border-surface-forestBorder shadow-dark text-ink-onDark flex flex-col justify-between">
+            <div>
+              <div class="rounded-2xl bg-[#0b1712] border border-white/10 p-4 mb-6">
+                <div class="flex items-center justify-between text-[11px] text-ink-onDarkMuted mb-2">
+                  <span>Simulation volumétrique &amp; flux</span>
+                  <span class="text-surface-lime font-medium">3D / Scénarios</span>
+                </div>
+
+                <svg viewBox="0 0 420 140" class="w-full h-32" role="img" aria-label="Visuel 3D sombre d'une structure modulaire">
+                  <polygon points="210,18 355,70 210,124 65,70" fill="#172c22" stroke="#2d4d3e" stroke-width="1.2" />
+                  <g>
+                    <polygon points="145,56 178,43 211,56 178,69" fill="#3b614e" />
+                    <polygon points="145,56 178,69 178,89 145,76" fill="#253e32" />
+                    <polygon points="178,69 211,56 211,76 178,89" fill="#2e4c3d" />
+                  </g>
+                  <g>
+                    <polygon points="205,64 242,49 279,64 242,79" fill="#b7f562" />
+                    <polygon points="205,64 242,79 242,102 205,87" fill="#7ec227" />
+                    <polygon points="242,79 279,64 279,87 242,102" fill="#96de37" />
+                  </g>
+                  <g>
+                    <polygon points="262,74 294,61 326,74 294,87" fill="#46705a" />
+                    <polygon points="262,74 294,87 294,104 262,91" fill="#2a4638" />
+                    <polygon points="294,87 326,74 326,91 294,104" fill="#355645" />
+                  </g>
+                </svg>
+              </div>
+
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-surface-lime">
+                MODÉLISATION &amp; PROJECTION
+              </span>
+              <h3 class="font-display font-bold text-2xl text-ink-onDark mt-1.5">
+                Vos données méritent plus de potentiel.
+              </h3>
+              <p class="text-sm text-ink-onDarkMuted leading-relaxed mt-2.5">
+                Croisez données chiffrées et représentation 3D pour valider vos choix d'implantation, d'organisation ou d'investissement en toute clarté.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. SECTION MÉTHODE (01 -> 04)                                         -->
+    <!-- ===================================================================== -->
+    <section id="methode" class="py-16 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-item">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+              DÉROULÉ D'INTERVENTION
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary leading-tight">
+              Du premier échange à l'autonomie.
+            </h2>
+          </div>
+          <p class="text-sm text-ink-secondary max-w-sm leading-relaxed">
+            Une démarche structurée, sans effet boîte noire, pour que vos équipes gardent la main.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-ink-primary/12 border-y border-ink-primary/12 bg-surface-card rounded-2xl reveal-item">
+          <div class="p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-display font-bold text-2xl text-accent-sage mb-4">01</div>
+              <h3 class="font-display font-bold text-lg text-ink-primary mb-2">Comprendre</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Audit de l'existant, recueil des irritants terrain, cartographie des sources et définition des objectifs prioritaires.
+              </p>
+            </div>
+            <div class="mt-6 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Cadrage &amp; diagnostic</div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-display font-bold text-2xl text-accent-sage mb-4">02</div>
+              <h3 class="font-display font-bold text-lg text-ink-primary mb-2">Concevoir</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Architecture des données, règles de calcul, flux RAG/agents ou maquettes 3D et validation rapide avec les utilisateurs.
+              </p>
+            </div>
+            <div class="mt-6 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Architecture &amp; maquette</div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-display font-bold text-2xl text-accent-sage mb-4">03</div>
+              <h3 class="font-display font-bold text-lg text-ink-primary mb-2">Déployer</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Mise en production progressive, automatisation des flux, tests de fiabilité et recette avec vos données réelles.
+              </p>
+            </div>
+            <div class="mt-6 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Intégration &amp; fiabilisation</div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-display font-bold text-2xl text-accent-sage mb-4">04</div>
+              <h3 class="font-display font-bold text-lg text-ink-primary mb-2">Transmettre</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Documentation claire, sessions de prise en main ciblées et accompagnement de démarrage pour une autonomie durable.
+              </p>
+            </div>
+            <div class="mt-6 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Formation &amp; autonomie</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 10. BANNIÈRE VERT CITRON VIF (#b7f562)                                -->
+    <!-- ===================================================================== -->
+    <section class="py-6 lg:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-item bg-surface-lime rounded-panel p-7 sm:p-10 lg:p-12 text-ink-primary shadow-soft">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-surface-forest/75">
+                APPROCHE OPÉRATIONNELLE
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] leading-tight text-ink-primary">
+                Les chiffres ont plus de sens quand on connaît le terrain.
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-primary/80 leading-relaxed max-w-lg">
+                Un bon outil ne sert pas qu'à produire des graphiques : il aide à décider vite, juste et ensemble.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex items-start gap-3.5 bg-surface-forest/8 rounded-2xl p-4">
+                <span class="w-6 h-6 rounded-full bg-surface-forest text-surface-lime text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <h3 class="font-display font-bold text-sm sm:text-base text-ink-primary">Pensé avec les utilisateurs finaux</h3>
+                  <p class="text-xs sm:text-sm text-ink-primary/80 mt-0.5">Des écrans, agents et automatisations adaptés au rythme réel des équipes.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 bg-surface-forest/8 rounded-2xl p-4">
+                <span class="w-6 h-6 rounded-full bg-surface-forest text-surface-lime text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <h3 class="font-display font-bold text-sm sm:text-base text-ink-primary">Zéro dépendance inutile</h3>
+                  <p class="text-xs sm:text-sm text-ink-primary/80 mt-0.5">Architecture propre, compréhensible et documentée pour rester maîtrisée en interne.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 bg-surface-forest/8 rounded-2xl p-4">
+                <span class="w-6 h-6 rounded-full bg-surface-forest text-surface-lime text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <h3 class="font-display font-bold text-sm sm:text-base text-ink-primary">Impact mesurable dès les premières semaines</h3>
+                  <p class="text-xs sm:text-sm text-ink-primary/80 mt-0.5">Priorité aux quick wins concrets avant d'étendre le périmètre.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 11. SECTION FAQ INTERACTIVE                                           -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5 reveal-item">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">
+              QUESTIONS FRÉQUENTES
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary leading-tight">
+              Vous vous posez peut-être la question.
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed mt-3.5 max-w-md">
+              Quelques repères sur le périmètre des missions, l'IA, l'accompagnement et les modalités de collaboration.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3 reveal-item">
+            <div class="faq-item bg-surface-card rounded-2xl border border-ink-primary/10 overflow-hidden" data-open="true">
+              <button type="button" aria-expanded="true" class="faq-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-surface-alt/60 transition-colors cursor-pointer">
+                <span class="font-display font-bold text-sm sm:text-base text-ink-primary">
+                  Quel est le périmètre habituel de vos interventions ?
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 sm:px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    J'interviens sur la modélisation de données (Snowflake, SQL), la création de tableaux de bord (Power BI, Excel), l'automatisation financière et opérationnelle (Python, Apps Script, Power Automate), la mise en place d'agents IA &amp; RAG ainsi que la modélisation 3D (SketchUp, D5 Render et scènes interactives).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card rounded-2xl border border-ink-primary/10 overflow-hidden" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-surface-alt/60 transition-colors cursor-pointer">
+                <span class="font-display font-bold text-sm sm:text-base text-ink-primary">
+                  Comment encadrez-vous les agents IA et le RAG sur nos données ?
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 sm:px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Chaque RAG s'appuie sur un périmètre documentaire et de données clairement défini, avec citation des sources pour limiter les approximations, et les agents disposent d'actions bornées et traçables.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card rounded-2xl border border-ink-primary/10 overflow-hidden" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-surface-alt/60 transition-colors cursor-pointer">
+                <span class="font-display font-bold text-sm sm:text-base text-ink-primary">
+                  Assurez-vous la montée en compétence et l'autonomie des équipes ?
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 sm:px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Oui, systématiquement. Chaque livrable est accompagné d'une documentation claire et d'ateliers pratiques afin que vos équipes puissent faire vivre l'outil au quotidien.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card rounded-2xl border border-ink-primary/10 overflow-hidden" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-surface-alt/60 transition-colors cursor-pointer">
+                <span class="font-display font-bold text-sm sm:text-base text-ink-primary">
+                  Comment se déroule la prise de contact et le lancement d'un projet ?
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 sm:px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Nous commençons par un échange de 30 minutes pour cerner votre contexte, vos contraintes et vos priorités. J'établis ensuite une proposition claire par étapes, avec un calendrier et des livrables définis avant démarrage.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 12. SECTION CONTACT / PIED DE PAGE SOMBRE (#132119)                  -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-surface-forest text-ink-onDark pt-16 pb-10 border-t border-surface-forestBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-surface-lime">
+            PRENDRE CONTACT
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight text-ink-onDark">
+            Votre prochain levier de performance commence ici.
+          </h2>
+          <p class="text-sm text-ink-onDarkMuted leading-relaxed">
+            Partagez votre contexte, vos enjeux de données, de pilotage financier, d'agents IA / RAG ou de modélisation 3D. Réponse sous 24 à 48 heures ouvrées.
+          </p>
+
+          <div class="pt-2 space-y-2 text-xs text-ink-onDarkMuted">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-lime"></span>
+              <span>Intervention à distance ou sur site selon vos besoins</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-lime"></span>
+              <span>Échange initial sans engagement</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" novalidate class="bg-surface-forestElevated/85 border border-surface-forestBorder rounded-panel p-5 sm:p-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-medium text-ink-onDark/90 mb-1.5">
+                  Nom *
+                </label>
+                <input
+                  id="clientName"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Camille Laurent"
+                  class="w-full rounded-xl bg-surface-forest border border-white/15 focus:border-surface-lime focus:outline-none px-4 py-3 text-sm text-ink-onDark placeholder:text-ink-onDarkMuted/50 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="clientEmailCompany" class="block text-xs font-medium text-ink-onDark/90 mb-1.5">
+                  Email / Entreprise *
+                </label>
+                <input
+                  id="clientEmailCompany"
+                  name="emailCompany"
+                  type="text"
+                  required
+                  placeholder="camille@entreprise.fr"
+                  class="w-full rounded-xl bg-surface-forest border border-white/15 focus:border-surface-lime focus:outline-none px-4 py-3 text-sm text-ink-onDark placeholder:text-ink-onDarkMuted/50 transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="clientMessage" class="block text-xs font-medium text-ink-onDark/90 mb-1.5">
+                Message *
+              </label>
+              <textarea
+                id="clientMessage"
+                name="message"
+                rows="4"
+                required
+                placeholder="Décrivez brièvement votre besoin (Snowflake/SQL, Power BI, automatisation, agent IA / RAG, modélisation 3D, délais souhaités)..."
+                class="w-full rounded-xl bg-surface-forest border border-white/15 focus:border-surface-lime focus:outline-none px-4 py-3 text-sm text-ink-onDark placeholder:text-ink-onDarkMuted/50 transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div id="formFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium"></div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-[11px] text-ink-onDarkMuted">
+                Vos informations servent uniquement à répondre à votre demande.
+              </span>
+
+              <button
+                type="submit"
+                class="action-link inline-flex items-center justify-center gap-2 bg-surface-lime hover:bg-surface-limeHover text-ink-primary font-display font-bold text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer shrink-0"
+              >
+                <span>Envoyer la demande</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 10h12M12 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-onDarkMuted">
+        <div class="flex items-center gap-3">
+          <span class="font-display font-extrabold text-xl tracking-tight text-ink-onDark">Léo Poindefer</span>
+          <span class="text-white/20">•</span>
+          <span>Conseil Data, Finance, IA &amp; 3D</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#a-propos" class="hover:text-ink-onDark transition-colors">À propos</a>
+          <a href="#expertises" class="hover:text-ink-onDark transition-colors">Expertise</a>
+          <a href="#ia-rag" class="hover:text-ink-onDark transition-colors">IA &amp; RAG</a>
+          <a href="#mini-usine-3d" class="hover:text-ink-onDark transition-colors">Mini Usine 3D</a>
+          <button
+            type="button"
+            id="mentionsBtn"
+            class="hover:text-ink-onDark transition-colors underline underline-offset-4 cursor-pointer"
+          >
+            Mentions légales
+          </button>
+        </div>
+      </div>
+
+      <div id="mentionsBox" class="hidden mt-5 rounded-2xl bg-surface-forestElevated/70 border border-white/10 p-4 text-xs text-ink-onDarkMuted leading-relaxed">
+        <strong class="text-ink-onDark font-semibold">Mentions légales :</strong> Portfolio de conseil opéré par Léo Poindefer. Les données saisies dans le formulaire de contact sont traitées exclusivement pour le suivi des échanges commerciaux et ne sont pas cédées à des tiers.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT : PHOTO, SIMULATEUR RAG, THREE.JS MINI-USINE, GRAPHIQUES  -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------- */
+      /* 1. PHOTO DE LÉO POINDEFER (URL PAR DÉFAUT + ÉDITEUR RAPIDE)          */
+      /* ------------------------------------------------------------------- */
+      // Renseignez ici l'URL de votre photo réelle si vous le souhaitez :
+      const DEFAULT_LEO_PHOTO_URL = 'images\\pp.jpg';
+
+      const leoPhotoElements = document.querySelectorAll('[data-leo-photo]');
+      const leoFallbackElements = document.querySelectorAll('[data-leo-fallback]');
+      const togglePhotoEditorBtn = document.getElementById('togglePhotoEditorBtn');
+      const photoEditorPanel = document.getElementById('photoEditorPanel');
+      const leoPhotoUrlInput = document.getElementById('leoPhotoUrlInput');
+      const applyPhotoUrlBtn = document.getElementById('applyPhotoUrlBtn');
+      const resetPhotoUrlBtn = document.getElementById('resetPhotoUrlBtn');
+      const photoStatusText = document.getElementById('photoStatusText');
+
+      function setLeoPhoto(url) {
+        const cleanUrl = (url || '').trim();
+
+        if (!cleanUrl) {
+          leoPhotoElements.forEach(function (img) {
+            img.classList.add('hidden');
+            img.removeAttribute('src');
+          });
+          leoFallbackElements.forEach(function (el) {
+            el.classList.remove('hidden');
+          });
+          if (photoStatusText) {
+            photoStatusText.textContent = 'Photo : portrait par défaut';
+          }
+          return;
+        }
+
+        const tester = new Image();
+        tester.onload = function () {
+          leoPhotoElements.forEach(function (img) {
+            img.src = cleanUrl;
+            img.classList.remove('hidden');
+          });
+          leoFallbackElements.forEach(function (el) {
+            el.classList.add('hidden');
+          });
+          if (photoStatusText) {
+            photoStatusText.textContent = 'Photo personnalisée chargée';
+          }
+        };
+        tester.onerror = function () {
+          if (photoStatusText) {
+            photoStatusText.textContent = 'URL invalide — portrait par défaut conservé';
+          }
+        };
+        tester.src = cleanUrl;
+      }
+
+      if (DEFAULT_LEO_PHOTO_URL) {
+        if (leoPhotoUrlInput) leoPhotoUrlInput.value = DEFAULT_LEO_PHOTO_URL;
+        setLeoPhoto(DEFAULT_LEO_PHOTO_URL);
+      }
+
+      if (togglePhotoEditorBtn && photoEditorPanel) {
+        togglePhotoEditorBtn.addEventListener('click', function () {
+          photoEditorPanel.classList.toggle('hidden');
+        });
+      }
+
+      if (applyPhotoUrlBtn && leoPhotoUrlInput) {
+        applyPhotoUrlBtn.addEventListener('click', function () {
+          setLeoPhoto(leoPhotoUrlInput.value);
+        });
+      }
+
+      if (resetPhotoUrlBtn && leoPhotoUrlInput) {
+        resetPhotoUrlBtn.addEventListener('click', function () {
+          leoPhotoUrlInput.value = '';
+          setLeoPhoto('');
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 2. MENU MOBILE                                                      */
+      /* ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileMenu.classList.toggle('hidden');
+          menuOpenIcon.classList.toggle('hidden');
+          menuCloseIcon.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 3. INTERACTION KPI HERO                                             */
+      /* ------------------------------------------------------------------- */
+      const heroKpiButtons = document.querySelectorAll('.hero-kpi-btn');
+      const heroSceneLabel = document.getElementById('heroSceneLabel');
+
+      const heroKpiMessages = {
+        marge: 'Marge nette consolidée : 124 500 € — Données fiabilisées',
+        rag: 'Agents & RAG : 98,2 % de réponses appuyées sur sources vérifiées',
+        usine: 'Mini Usine 3D : 120 u/h • 94,6 % OEE sur la ligne active',
+      };
+
+      heroKpiButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          heroKpiButtons.forEach(function (b) {
+            b.classList.remove('border-surface-lime/55', 'bg-surface-forestElevated/95');
+            b.classList.add('border-white/10', 'bg-surface-forestElevated/60');
+          });
+          btn.classList.remove('border-white/10', 'bg-surface-forestElevated/60');
+          btn.classList.add('border-surface-lime/55', 'bg-surface-forestElevated/95');
+
+          const key = btn.getAttribute('data-kpi');
+          if (heroSceneLabel && heroKpiMessages[key]) {
+            heroSceneLabel.textContent = heroKpiMessages[key];
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------- */
+      /* 4. SIMULATEUR INTERACTIF IA — AGENTS & RAG                          */
+      /* ------------------------------------------------------------------- */
+      const ragScenarios = {
+        cloture: {
+          question:
+            '« Pourquoi la marge brute de novembre a-t-elle varié sur l\'entité Nord et quelle règle comptable s\'applique ? »',
+          sources: [
+            '• <span class="text-ink-onDark">Manuel_Cloture_v4.pdf</span> (art. 3.2)',
+            '• <span class="text-ink-onDark">Snowflake.FIN_MARGES_MENSUELLES</span>',
+          ],
+          action:
+            'Vérifie l\'écart de coûts matières (+2,1 k€), cite la règle de rattachement et génère un brouillon de note dans Apps Script.',
+          confidence: 'Confiance : 98 %',
+          answer:
+            'L\'écart de marge brute (-1,4 pt) provient d\'une hausse ponctuelle du coût unitaire d\'achat sur le lot B14 en novembre. Selon le manuel de clôture (art. 3.2), la régularisation est rattachée à l\'exercice courant avec justificatif joint.',
+        },
+        qualite: {
+          question:
+            '« Quels sont les derniers rapports de maintenance sur le poste 2 et comment réduire les micro-arrêts ? »',
+          sources: [
+            '• <span class="text-ink-onDark">SOP_Maintenance_Poste02.md</span>',
+            '• <span class="text-ink-onDark">Journal_Capteurs_Ligne_A.sql</span>',
+          ],
+          action:
+            'Croise l\'historique des micro-arrêts (< 90 s) avec la fiche opérateur et propose un contrôle préventif en fin de poste.',
+          confidence: 'Confiance : 96 %',
+          answer:
+            'Trois micro-arrêts de 45 à 70 secondes ont été relevés sur le convoyeur d\'alimentation du poste 2. La procédure SOP recommande un recalibrage du capteur optique et un nettoyage des guides à chaque changement de série.',
+        },
+        reporting: {
+          question:
+            '« Prépare une synthèse du chiffre d\'affaires S2 par canal et déclenche l\'envoi du fichier de suivi. »',
+          sources: [
+            '• <span class="text-ink-onDark">Snowflake.GOLD_VENTES_S2</span>',
+            '• <span class="text-ink-onDark">Workflow_Diffusion_Comite.json</span>',
+          ],
+          action:
+            'Exécute la requête SQL agrégée S2, formate la synthèse chiffrée et prépare l\'envoi automatique via Power Automate / Apps Script.',
+          confidence: 'Confiance : 99 %',
+          answer:
+            'Sur le second semestre, l\'activité progresse régulièrement jusqu\'à 245 k€ en décembre, portée par les comptes récurrents. Le résumé et l\'export prêt à diffuser sont assemblés en attente de votre validation.',
+        },
+      };
+
+      const ragButtons = document.querySelectorAll('.rag-scenario-btn');
+      const ragQuestionText = document.getElementById('ragQuestionText');
+      const ragSourcesList = document.getElementById('ragSourcesList');
+      const ragActionText = document.getElementById('ragActionText');
+      const ragConfidenceBadge = document.getElementById('ragConfidenceBadge');
+      const ragAnswerText = document.getElementById('ragAnswerText');
+
+      ragButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-rag-scenario');
+          const sc = ragScenarios[key];
+          if (!sc) return;
+
+          ragButtons.forEach(function (b) {
+            b.classList.remove('bg-surface-lime', 'text-ink-primary', 'font-semibold');
+            b.classList.add('bg-surface-forest', 'text-ink-onDarkMuted', 'font-medium', 'border', 'border-white/10');
+          });
+          btn.classList.remove('bg-surface-forest', 'text-ink-onDarkMuted', 'font-medium', 'border', 'border-white/10');
+          btn.classList.add('bg-surface-lime', 'text-ink-primary', 'font-semibold');
+
+          if (ragQuestionText) ragQuestionText.textContent = sc.question;
+          if (ragSourcesList) ragSourcesList.innerHTML = sc.sources.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+          if (ragActionText) ragActionText.textContent = sc.action;
+          if (ragConfidenceBadge) ragConfidenceBadge.textContent = sc.confidence;
+          if (ragAnswerText) ragAnswerText.textContent = sc.answer;
+        });
+      });
+
+      /* ------------------------------------------------------------------- */
+      /* 5. MINI USINE 3D INTERACTIVE AVEC THREE.JS                          */
+      /* ------------------------------------------------------------------- */
+      const factoryCanvas = document.getElementById('factoryCanvas');
+      const webglFallback = document.getElementById('webglFallback');
+      const toggleLineBtn = document.getElementById('toggleLineBtn');
+      const lineBtnIcon = document.getElementById('lineBtnIcon');
+      const lineBtnLabel = document.getElementById('lineBtnLabel');
+      const simAlertBtn = document.getElementById('simAlertBtn');
+      const optimizeLineBtn = document.getElementById('optimizeLineBtn');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedValueLabel = document.getElementById('speedValueLabel');
+      const factoryUnitsPerHour = document.getElementById('factoryUnitsPerHour');
+      const factoryPiècesCount = document.getElementById('factoryPiècesCount');
+      const factoryOeeLabel = document.getElementById('factoryOeeLabel');
+      const factoryStatusLabel = document.getElementById('factoryStatusLabel');
+      const factoryHintLabel = document.getElementById('factoryHintLabel');
+      const factoryActiveZoneBadge = document.getElementById('factoryActiveZoneBadge');
+      const camModeButtons = document.querySelectorAll('.cam-mode-btn');
+
+      let isLineRunning = true;
+      let speedMultiplier = 1.0;
+      let isAlertMode = false;
+      let isOptimizedMode = false;
+      let processedUnits = 0;
+      let cameraMode = 'overview';
+
+      function updateFactoryMetricsUI() {
+        const baseSpeed = isLineRunning ? speedMultiplier : 0;
+        const optBonus = isOptimizedMode ? 1.15 : 1.0;
+        const alertFactor = isAlertMode ? 0.55 : 1.0;
+        const unitsHour = Math.round(120 * baseSpeed * optBonus * alertFactor);
+
+        if (factoryUnitsPerHour) {
+          factoryUnitsPerHour.textContent = unitsHour + ' u/h';
+        }
+        if (factoryPiècesCount) {
+          factoryPiècesCount.textContent = 'Pièces traitées : ' + processedUnits;
+        }
+        if (factoryOeeLabel) {
+          let oee = 94.6 * (isAlertMode ? 0.84 : 1.0) * (isOptimizedMode ? 1.035 : 1.0);
+          oee = Math.min(99.2, Math.max(62.0, oee));
+          factoryOeeLabel.textContent = oee.toFixed(1).replace('.', ',') + ' %';
+        }
+        if (factoryStatusLabel) {
+          if (!isLineRunning) {
+            factoryStatusLabel.textContent = 'En pause • Ligne arrêtée';
+            factoryStatusLabel.className = 'font-display font-bold text-base sm:text-lg text-amber-200 mt-1';
+          } else if (isAlertMode) {
+            factoryStatusLabel.textContent = 'Alerte Poste 02 • Vérification';
+            factoryStatusLabel.className = 'font-display font-bold text-base sm:text-lg text-amber-300 mt-1';
+          } else if (isOptimizedMode) {
+            factoryStatusLabel.textContent = 'Optimisé • Cadence boostée';
+            factoryStatusLabel.className = 'font-display font-bold text-base sm:text-lg text-surface-lime mt-1';
+          } else {
+            factoryStatusLabel.textContent = 'Nominal • 3 postes actifs';
+            factoryStatusLabel.className = 'font-display font-bold text-base sm:text-lg text-surface-lime mt-1';
+          }
+        }
+      }
+
+      if (toggleLineBtn) {
+        toggleLineBtn.addEventListener('click', function () {
+          isLineRunning = !isLineRunning;
+          if (lineBtnIcon) lineBtnIcon.textContent = isLineRunning ? '❚❚' : '▶';
+          if (lineBtnLabel) lineBtnLabel.textContent = isLineRunning ? 'Mettre en pause' : 'Démarrer la ligne';
+          updateFactoryMetricsUI();
+        });
+      }
+
+      if (speedSlider) {
+        speedSlider.addEventListener('input', function () {
+          speedMultiplier = parseFloat(speedSlider.value) || 1.0;
+          if (speedValueLabel) {
+            speedValueLabel.textContent = speedMultiplier.toFixed(1) + 'x';
+          }
+          updateFactoryMetricsUI();
+        });
+      }
+
+      updateFactoryMetricsUI();
+
+      // Initialisation Three.js sécurisée
+      let threeReady = false;
+      let scene, camera, renderer;
+      let crates = [];
+      let station2BeaconMat, sensorBeacons = [], station2Group, station1Group, station3Group;
+      let orbitYaw = 0.68;
+      let orbitPitch = 0.56;
+      let orbitDistance = 15.5;
+      let targetCamPos = new THREE.Vector3(10.5, 8.5, 11.5);
+      let targetLookAt = new THREE.Vector3(0, 0.6, 0);
+      let cameraTransitionActive = true;
+
+      const cameraPresets = {
+        overview: {
+          label: 'Mode : Vue d\'ensemble',
+          hint: 'Glissez pour orbiter autour de l\'usine',
+          pos: new THREE.Vector3(10.5, 8.5, 11.5),
+          look: new THREE.Vector3(0, 0.6, 0),
+        },
+        line: {
+          label: 'Mode : Ligne de production',
+          hint: 'Suivi rapproché du convoyeur et des 3 postes',
+          pos: new THREE.Vector3(0.5, 4.4, 8.2),
+          look: new THREE.Vector3(0, 0.9, 0),
+        },
+        sensors: {
+          label: 'Mode : Zone capteurs / flux',
+          hint: 'Inspection des balises capteurs et flux d\'assemblage',
+          pos: new THREE.Vector3(-7.8, 6.2, 7.6),
+          look: new THREE.Vector3(0, 1.2, 0),
+        },
+      };
+
+      function setCameraPreset(mode) {
+        const preset = cameraPresets[mode] || cameraPresets.overview;
+        cameraMode = mode;
+        targetCamPos.copy(preset.pos);
+        targetLookAt.copy(preset.look);
+        cameraTransitionActive = true;
+
+        if (factoryActiveZoneBadge) factoryActiveZoneBadge.textContent = preset.label;
+        if (factoryHintLabel) factoryHintLabel.textContent = preset.hint;
+
+        camModeButtons.forEach(function (btn) {
+          const active = btn.getAttribute('data-cam') === mode;
+          if (active) {
+            btn.className = 'cam-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-lime text-ink-primary transition-colors cursor-pointer';
+          } else {
+            btn.className = 'cam-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium text-ink-onDarkMuted hover:text-ink-onDark transition-colors cursor-pointer';
+          }
+        });
+      }
+
+      camModeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setCameraPreset(btn.getAttribute('data-cam') || 'overview');
+        });
+      });
+
+      function initThreeFactory() {
+        if (!factoryCanvas || typeof THREE === 'undefined') {
+          if (webglFallback) webglFallback.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: factoryCanvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        } catch (err) {
+          if (webglFallback) webglFallback.classList.remove('hidden');
+          return;
+        }
+
+        threeReady = true;
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color('#0c1712');
+        scene.fog = new THREE.FogExp2('#0c1712', 0.022);
+
+        camera = new THREE.PerspectiveCamera(42, 2, 0.1, 100);
+        camera.position.copy(targetCamPos);
+        camera.lookAt(targetLookAt);
+
+        // Éclairages
+        const ambientLight = new THREE.AmbientLight('#dcebe2', 0.75);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight('#f4fff7', 1.15);
+        dirLight.position.set(9, 14, 8);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        scene.add(dirLight);
+
+        const limeRimLight = new THREE.PointLight('#b7f562', 1.1, 18);
+        limeRimLight.position.set(-4, 4.5, 3);
+        scene.add(limeRimLight);
+
+        // Sol / dalle de l'usine
+        const floorGeo = new THREE.BoxGeometry(16, 0.4, 11);
+        const floorMat = new THREE.MeshStandardMaterial({ color: '#182b21', roughness: 0.8, metalness: 0.15 });
+        const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+        floorMesh.position.set(0, -0.2, 0);
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        // Grille technique sur le sol
+        const gridHelper = new THREE.GridHelper(15.6, 16, '#2d4d3c', '#21382c');
+        gridHelper.position.set(0, 0.01, 0);
+        scene.add(gridHelper);
+
+        // Murs de fond semi-ouverts du hall industriel
+        const backWallMat = new THREE.MeshStandardMaterial({ color: '#1e3529', roughness: 0.75, metalness: 0.2 });
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(15.6, 3.2, 0.25), backWallMat);
+        backWall.position.set(0, 1.6, -5.2);
+        backWall.receiveShadow = true;
+        scene.add(backWall);
+
+        const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.2, 10.4), backWallMat);
+        sideWall.position.set(-7.65, 1.6, 0);
+        sideWall.receiveShadow = true;
+        scene.add(sideWall);
+
+        // Convoyeur central animé
+        const beltFrame = new THREE.Mesh(
+          new THREE.BoxGeometry(10.6, 0.36, 1.45),
+          new THREE.MeshStandardMaterial({ color: '#273f32', roughness: 0.5, metalness: 0.45 })
+        );
+        beltFrame.position.set(0, 0.55, 0);
+        beltFrame.castShadow = true;
+        beltFrame.receiveShadow = true;
+        scene.add(beltFrame);
+
+        const beltSurface = new THREE.Mesh(
+          new THREE.BoxGeometry(10.4, 0.08, 1.15),
+          new THREE.MeshStandardMaterial({ color: '#101b15', roughness: 0.9 })
+        );
+        beltSurface.position.set(0, 0.75, 0);
+        scene.add(beltSurface);
+
+        // Rouleaux latéraux du convoyeur
+        const rollerMat = new THREE.MeshStandardMaterial({ color: '#6f8f7d', metalness: 0.6, roughness: 0.35 });
+        for (let x = -4.8; x <= 4.8; x += 1.2) {
+          const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.35, 12), rollerMat);
+          roller.rotation.x = Math.PI / 2;
+          roller.position.set(x, 0.72, 0);
+          scene.add(roller);
+        }
+
+        // Fonction utilitaire pour créer un poste de production
+        function createStation(xPos, zPos, accentColor) {
+          const group = new THREE.Group();
+          group.position.set(xPos, 0, zPos);
+
+          const base = new THREE.Mesh(
+            new THREE.BoxGeometry(2.1, 1.6, 1.8),
+            new THREE.MeshStandardMaterial({ color: '#243c2f', roughness: 0.5, metalness: 0.35 })
+          );
+          base.position.set(0, 0.8, 0);
+          base.castShadow = true;
+          base.receiveShadow = true;
+          group.add(base);
+
+          const topCap = new THREE.Mesh(
+            new THREE.BoxGeometry(2.22, 0.16, 1.92),
+            new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.35, metalness: 0.25 })
+          );
+          topCap.position.set(0, 1.65, 0);
+          topCap.castShadow = true;
+          group.add(topCap);
+
+          // Bras / tête au-dessus du convoyeur
+          const arm = new THREE.Mesh(
+            new THREE.BoxGeometry(0.45, 0.55, 1.3),
+            new THREE.MeshStandardMaterial({ color: '#3b5c4a', roughness: 0.4, metalness: 0.5 })
+          );
+          arm.position.set(0, 1.35, zPos < 0 ? 0.95 : -0.95);
+          arm.castShadow = true;
+          group.add(arm);
+
+          // Voyant lumineux
+          const beaconMat = new THREE.MeshStandardMaterial({
+            color: accentColor,
+            emissive: accentColor,
+            emissiveIntensity: 0.75,
+          });
+          const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), beaconMat);
+          beacon.position.set(0.75, 1.9, 0.65);
+          group.add(beacon);
+
+          scene.add(group);
+          return { group: group, beaconMat: beaconMat };
+        }
+
+        const st1 = createStation(-3.2, -1.75, '#b7f562');
+        const st2 = createStation(0.0, -1.75, '#b7f562');
+        const st3 = createStation(3.2, -1.75, '#86c93b');
+        station1Group = st1.group;
+        station2Group = st2.group;
+        station3Group = st3.group;
+        station2BeaconMat = st2.beaconMat;
+
+        // Balises capteurs / flux (mises en avant en mode "Zone capteurs / flux")
+        const sensorCoords = [
+          [-4.5, 0.95],
+          [-1.6, 0.95],
+          [1.6, 0.95],
+          [4.5, 0.95],
+          [-5.8, -3.6],
+          [5.8, -3.6],
+        ];
+        const sensorMat = new THREE.MeshStandardMaterial({
+          color: '#b7f562',
+          emissive: '#b7f562',
+          emissiveIntensity: 0.9,
+        });
+
+        sensorCoords.forEach(function (coord) {
+          const post = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.06, 0.08, 1.4, 10),
+            new THREE.MeshStandardMaterial({ color: '#587867', metalness: 0.5 })
+          );
+          post.position.set(coord[0], 0.7, coord[1]);
+          scene.add(post);
+
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), sensorMat);
+          bulb.position.set(coord[0], 1.48, coord[1]);
+          scene.add(bulb);
+          sensorBeacons.push(bulb);
+        });
+
+        // Caisses / pièces circulant sur le convoyeur
+        const crateGeo = new THREE.BoxGeometry(0.68, 0.52, 0.68);
+        const crateColors = ['#b7f562', '#8fd638', '#e4ede2', '#6ea82d'];
+        for (let i = 0; i < 6; i++) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: crateColors[i % crateColors.length],
+            roughness: 0.4,
+            metalness: 0.15,
+          });
+          const crate = new THREE.Mesh(crateGeo, mat);
+          crate.position.set(-4.6 + i * 1.85, 1.05, 0);
+          crate.castShadow = true;
+          crate.receiveShadow = true;
+          scene.add(crate);
+          crates.push(crate);
+        }
+
+        resizeThreeFactory();
+      }
+
+      function resizeThreeFactory() {
+        if (!threeReady || !renderer || !camera || !factoryCanvas) return;
+        const parent = factoryCanvas.parentElement;
+        if (!parent) return;
+        const width = parent.clientWidth;
+        const height = parent.clientHeight || 420;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false);
+      }
+
+      // Boutons Alerte & Optimiser
+      if (simAlertBtn) {
+        simAlertBtn.addEventListener('click', function () {
+          isAlertMode = !isAlertMode;
+          if (isAlertMode) isOptimizedMode = false;
+          simAlertBtn.textContent = isAlertMode ? 'Résoudre l\'alerte poste' : 'Déclencher alerte poste';
+          if (optimizeLineBtn) optimizeLineBtn.textContent = 'Optimiser le flux';
+          updateFactoryMetricsUI();
+        });
+      }
+
+      if (optimizeLineBtn) {
+        optimizeLineBtn.addEventListener('click', function () {
+          isOptimizedMode = !isOptimizedMode;
+          if (isOptimizedMode) isAlertMode = false;
+          optimizeLineBtn.textContent = isOptimizedMode ? 'Flux optimisé actif' : 'Optimiser le flux';
+          if (simAlertBtn) simAlertBtn.textContent = 'Déclencher alerte poste';
+          updateFactoryMetricsUI();
+        });
+      }
+
+      // Contrôle caméra à la souris / tactile (rotation & zoom)
+      let isPointerDown = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      if (factoryCanvas) {
+        factoryCanvas.addEventListener('pointerdown', function (e) {
+          isPointerDown = true;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+          cameraTransitionActive = false;
+
+          if (threeReady && camera) {
+            const offset = camera.position.clone().sub(targetLookAt);
+            orbitDistance = offset.length();
+            orbitYaw = Math.atan2(offset.x, offset.z);
+            orbitPitch = Math.asin(THREE.MathUtils.clamp(offset.y / Math.max(orbitDistance, 0.01), -0.85, 0.85));
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!isPointerDown || !threeReady || !camera) return;
+          const dx = e.clientX - lastPointerX;
+          const dy = e.clientY - lastPointerY;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+
+          orbitYaw -= dx * 0.008;
+          orbitPitch = THREE.MathUtils.clamp(orbitPitch + dy * 0.006, 0.12, 1.25);
+
+          const cosPitch = Math.cos(orbitPitch);
+          camera.position.set(
+            targetLookAt.x + orbitDistance * cosPitch * Math.sin(orbitYaw),
+            targetLookAt.y + orbitDistance * Math.sin(orbitPitch),
+            targetLookAt.z + orbitDistance * cosPitch * Math.cos(orbitYaw)
+          );
+          camera.lookAt(targetLookAt);
+        });
+
+        window.addEventListener('pointerup', function () {
+          isPointerDown = false;
+        });
+
+        factoryCanvas.addEventListener(
+          'wheel',
+          function (e) {
+            if (!threeReady || !camera) return;
+            e.preventDefault();
+            cameraTransitionActive = false;
+            const offset = camera.position.clone().sub(targetLookAt);
+            const currentDist = offset.length();
+            const nextDist = THREE.MathUtils.clamp(currentDist + e.deltaY * 0.01, 6.5, 23.0);
+            offset.setLength(nextDist);
+            camera.position.copy(targetLookAt).add(offset);
+            orbitDistance = nextDist;
+          },
+          { passive: false }
+        );
+      }
+
+      window.addEventListener('resize', resizeThreeFactory);
+
+      let lastTime = performance.now();
+      function animateThreeFactory(now) {
+        requestAnimationFrame(animateThreeFactory);
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        if (!threeReady || !renderer || !scene || !camera) return;
+
+        // Transition douce vers un preset caméra si sélectionné
+        if (cameraTransitionActive && !isPointerDown) {
+          camera.position.lerp(targetCamPos, 1 - Math.exp(-5 * dt));
+          camera.lookAt(targetLookAt);
+        }
+
+        // Animation du convoyeur et des pièces
+        if (isLineRunning) {
+          const effSpeed = speedMultiplier * (isOptimizedMode ? 1.15 : 1.0) * (isAlertMode ? 0.55 : 1.0);
+          const stepX = effSpeed * 2.1 * dt;
+
+          crates.forEach(function (crate) {
+            crate.position.x += stepX;
+            if (crate.position.x > 4.9) {
+              crate.position.x = -4.9;
+              processedUnits += 1;
+              if (factoryPiècesCount) {
+                factoryPiècesCount.textContent = 'Pièces traitées : ' + processedUnits;
+              }
+            }
+          });
+        }
+
+        // Effet visuel d'alerte sur le poste 2 ou d'optimisation
+        if (station2BeaconMat) {
+          if (isAlertMode) {
+            const pulse = 0.5 + 0.5 * Math.sin(now * 0.012);
+            station2BeaconMat.color.set('#ff9f1c');
+            station2BeaconMat.emissive.set('#ff7b00');
+            station2BeaconMat.emissiveIntensity = 0.6 + pulse * 1.4;
+          } else {
+            station2BeaconMat.color.set('#b7f562');
+            station2BeaconMat.emissive.set('#b7f562');
+            station2BeaconMat.emissiveIntensity = isOptimizedMode ? 1.3 : 0.75;
+          }
+        }
+
+        // Mise en valeur des capteurs en mode "Zone capteurs / flux"
+        const sensorScale = cameraMode === 'sensors' ? 1.35 + 0.15 * Math.sin(now * 0.006) : 1.0;
+        sensorBeacons.forEach(function (bulb) {
+          bulb.scale.setScalar(sensorScale);
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 6. GRAPHIQUE EN BARRES INTERACTIF (SECTION RÉALISATIONS)            */
+      /* ------------------------------------------------------------------- */
+      const monthlyData = [
+        { month: 'Jan', value: 165 },
+        { month: 'Fév', value: 180 },
+        { month: 'Mar', value: 172 },
+        { month: 'Avr', value: 196 },
+        { month: 'Mai', value: 188 },
+        { month: 'Juin', value: 214 },
+        { month: 'Juil', value: 202 },
+        { month: 'Aoû', value: 190 },
+        { month: 'Sep', value: 228 },
+        { month: 'Oct', value: 218 },
+        { month: 'Nov', value: 236 },
+        { month: 'Déc', value: 245 },
+      ];
+
+      const barsContainer = document.getElementById('financeBarsContainer');
+      const labelsContainer = document.getElementById('financeLabelsContainer');
+      const selectedMonthBadge = document.getElementById('selectedMonthBadge');
+      const periodButtons = document.querySelectorAll('.period-filter-btn');
+
+      let activePeriod = 'all';
+      let selectedIndex = null;
+
+      function renderFinanceChart() {
+        if (!barsContainer || !labelsContainer) return;
+
+        const visibleItems = activePeriod === 's2' ? monthlyData.slice(6) : monthlyData;
+        const maxVal = Math.max.apply(
+          null,
+          monthlyData.map(function (d) {
+            return d.value;
+          })
+        );
+
+        barsContainer.innerHTML = '';
+        labelsContainer.innerHTML = '';
+
+        visibleItems.forEach(function (item, idx) {
+          const realIndex = activePeriod === 's2' ? idx + 6 : idx;
+          const heightPercent = Math.max(22, Math.round((item.value / maxVal) * 100));
+          const isLastItem = realIndex === monthlyData.length - 1;
+          const isSelected = selectedIndex === realIndex;
+
+          const barWrapper = document.createElement('button');
+          barWrapper.type = 'button';
+          barWrapper.title = item.month + ' : ' + item.value + ' k€';
+          barWrapper.setAttribute('aria-label', item.month + ' — ' + item.value + ' k€');
+          barWrapper.className = 'flex-1 h-full flex items-end justify-center cursor-pointer focus:outline-none group';
+
+          const barEl = document.createElement('div');
+          barEl.style.height = heightPercent + '%';
+          barEl.className = 'chart-bar w-full max-w-[26px] rounded-t-md ';
+
+          if (isSelected) {
+            barEl.className += 'bg-surface-forest ring-2 ring-surface-lime';
+          } else if (isLastItem) {
+            barEl.className += 'bg-[#96de37] group-hover:bg-[#7ec227]';
+          } else {
+            barEl.className += 'bg-[#284236]/80 group-hover:bg-[#132119]';
+          }
+
+          barWrapper.appendChild(barEl);
+          barsContainer.appendChild(barWrapper);
+
+          barWrapper.addEventListener('click', function () {
+            selectedIndex = selectedIndex === realIndex ? null : realIndex;
+            renderFinanceChart();
+          });
+
+          const labelEl = document.createElement('span');
+          labelEl.className = 'flex-1 text-center truncate ' + (isSelected ? 'text-ink-primary font-bold' : '');
+          labelEl.textContent = item.month;
+          labelsContainer.appendChild(labelEl);
+        });
+
+        if (selectedMonthBadge) {
+          if (selectedIndex !== null && monthlyData[selectedIndex]) {
+            const chosen = monthlyData[selectedIndex];
+            selectedMonthBadge.textContent = chosen.month + ' • ' + chosen.value + ' k€';
+          } else {
+            const avg = Math.round(
+              visibleItems.reduce(function (acc, cur) {
+                return acc + cur.value;
+              }, 0) / visibleItems.length
+            );
+            selectedMonthBadge.textContent = (activePeriod === 's2' ? 'S2' : 'Tous les mois') + ' • Moy. ' + avg + ' k€';
+          }
+        }
+      }
+
+      periodButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePeriod = btn.getAttribute('data-period') || 'all';
+          selectedIndex = null;
+
+          periodButtons.forEach(function (b) {
+            b.classList.remove('bg-surface-forest', 'text-ink-onDark', 'font-semibold');
+            b.classList.add('bg-surface-card', 'text-ink-secondary', 'font-medium', 'border', 'border-ink-primary/10');
+          });
+
+          btn.classList.remove('bg-surface-card', 'text-ink-secondary', 'font-medium', 'border', 'border-ink-primary/10');
+          btn.classList.add('bg-surface-forest', 'text-ink-onDark', 'font-semibold');
+
+          renderFinanceChart();
+        });
+      });
+
+      renderFinanceChart();
+
+      /* ------------------------------------------------------------------- */
+      /* 7. ACCORDÉON FAQ                                                    */
+      /* ------------------------------------------------------------------- */
+      const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          if (!item) return;
+          const currentlyOpen = item.getAttribute('data-open') === 'true';
+          const nextState = !currentlyOpen;
+          item.setAttribute('data-open', String(nextState));
+          trigger.setAttribute('aria-expanded', String(nextState));
+        });
+      });
+
+      /* ------------------------------------------------------------------- */
+      /* 8. FORMULAIRE DE CONTACT & MENTIONS LÉGALES                         */
+      /* ------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const mentionsBtn = document.getElementById('mentionsBtn');
+      const mentionsBox = document.getElementById('mentionsBox');
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          const nameInput = document.getElementById('clientName');
+          const emailCompanyInput = document.getElementById('clientEmailCompany');
+          const messageInput = document.getElementById('clientMessage');
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const contactVal = emailCompanyInput ? emailCompanyInput.value.trim() : '';
+          const msgVal = messageInput ? messageInput.value.trim() : '';
+
+          if (!nameVal || !contactVal || !msgVal) {
+            formFeedback.className =
+              'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium bg-amber-500/15 text-amber-200 border border-amber-400/30 block';
+            formFeedback.textContent =
+              'Merci de renseigner votre nom, votre email ou entreprise ainsi que votre message avant envoi.';
+            return;
+          }
+
+          formFeedback.className =
+            'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium bg-surface-lime/15 text-surface-lime border border-surface-lime/40 block';
+          formFeedback.textContent =
+            'Merci ' + nameVal + '. Votre demande a bien été enregistrée et sera étudiée avec attention.';
+
+          contactForm.reset();
+        });
+      }
+
+      if (mentionsBtn && mentionsBox) {
+        mentionsBtn.addEventListener('click', function () {
+          mentionsBox.classList.toggle('hidden');
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 9. APPARITION PROGRESSIVE AU DÉFILEMENT (INTERSECTION OBSERVER)     */
+      /* ------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal-item');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 10. DÉMARRAGE SÉCURISÉ DE LA MINI-USINE THREE.JS AU CHARGEMENT      */
+      /* ------------------------------------------------------------------- */
+      window.addEventListener('load', function () {
+        initThreeFactory();
+        requestAnimationFrame(animateThreeFactory);
+      });
+    })();
+  </script>
 </body>
 </html>
-
-<style>
-@media screen and (min-width: 990px) {
-  body {
-    background-color: #101010;
-    color: white;
-  }
-  .hero {
-    text-align: center;
-    padding: 100px 0;
-  }
-  .logos img {
-    max-height: 40px;
-    margin: 15px;
-  }
-  .services .card {
-    background-color: #333;
-    border: none;
-  }
-  .card {
-    background-color: #333;
-    border: none;
-    box-shadow: 0px 4px 10px rgba(200, 200, 200, 0.3);
-    border-radius: 10px;
-  }
-  .card-title, .card-text {
-    color: white;
-  }
-  .footer {
-    padding: 20px;
-    background-color: #222;
-    text-align: center;
-  }
-  .social-icons a {
-    color: white;
-    margin: 0 10px;
-  }
-
-   .scrolling-images {
-    overflow: hidden;
-    white-space: nowrap;
-    background-color: #101010;
-    padding: 20px 0;
-    position: relative;
-  }
-
-  .images-container {
-    display: flex;
-    animation: scroll 20s linear infinite;
-  }
-
-  .images-container img {
-    max-height: 40px;
-    margin: 0 15px;
-  }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(100%);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-}
-
-/* mobile */
-@media screen and (max-width: 990px) {
-  body {
-    background-color: #101010;
-    color: white;
-  }
-  .hero {
-    text-align: center;
-    padding: 100px 0;
-  }
-  .logos img {
-    max-height: 40px;
-    margin: 15px;
-  }
-  .services .card {
-    background-color: #333;
-    border: none;
-  }
-  .card {
-    margin-top: 15px;
-    background-color: #333;
-    border: none;
-    box-shadow: 0px 4px 10px rgba(200, 200, 200, 0.3);
-    border-radius: 10px;
-  }
-  .card-title, .card-text {
-    color: white;
-  }
-  .footer {
-    padding: 20px;
-    background-color: #222;
-    text-align: center;
-  }
-  .social-icons a {
-    color: white;
-    margin: 0 10px;
-  }
-
-   .scrolling-images {
-    overflow: hidden;
-    white-space: nowrap;
-    background-color: #101010;
-    padding: 20px 0;
-    position: relative;
-  }
-
-  .images-container {
-    display: flex;
-    animation: scroll 20s linear infinite;
-  }
-
-  .images-container img {
-    max-height: 40px;
-    margin: 0 15px;
-  }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(100%);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-}
-</style>
-
-<script>
-  const container = document.querySelector('.images-container');
-  container.addEventListener('mouseover', () => {
-    container.style.animationPlayState = 'paused'; // Pause scrolling on hover
-  });
-  container.addEventListener('mouseout', () => {
-    container.style.animationPlayState = 'running'; // Resume scrolling
-  });
-</script>
